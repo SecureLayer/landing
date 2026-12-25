@@ -2,7 +2,6 @@
 const files = [
   "controller.txt",
   "browsing.txt",
-  "agent-breaker.txt",
   "booking-contact.txt",
   "your-rights.txt",
   "transfers.txt",
@@ -26,14 +25,6 @@ const sections = [
     ],
   },
   {
-    h: "AGENT BREAKER (/ai-agent)",
-    p: [
-      `If you submit a ticket in the Agent Breaker demo, the text you write (500 characters maximum) is sent to <strong>Anthropic</strong> (Claude API) so the fictional support agent can answer it.`,
-      `The ticket text, the tool the agent called, its arguments, whether the attempt won, and a timestamp are stored in a database to study how the demo is attacked. <strong>No IP address, name, or account is stored with it.</strong> Please do not put personal data in a ticket. There is currently no automatic deletion schedule for these records.`,
-      `To enforce the hourly attempt limit, a one-way hash of your IP address is kept for <strong>1 hour</strong>, then deleted automatically. A daily counter limits total plays per day and holds no personal data.`,
-    ],
-  },
-  {
     h: "BOOKING &amp; CONTACT",
     p: [
       `Booking a call is handled by <strong>Cal.com</strong>; the name, email, and timezone you enter are processed by Cal.com under its own privacy policy. Signal messages are handled directly in Signal. None of this content is stored on this site's infrastructure.`,
@@ -42,20 +33,20 @@ const sections = [
   {
     h: "YOUR RIGHTS",
     p: [
-      `Legal basis: legitimate interest (GDPR art. 6(1)(f)) in keeping the site secure, preventing abuse, and running the demo. Under GDPR you may request access, rectification, or erasure, and object to processing.`,
-      `Agent Breaker tickets and hashed IPs are not linked to an identity, so they cannot be traced back to you on request. You may lodge a complaint with the <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">CNIL</a> (France).`,
+      `Legal basis: legitimate interest (GDPR art. 6(1)(f)) in keeping the site secure and preventing abuse. Under GDPR you may request access, rectification, or erasure, and object to processing.`,
+      `You may lodge a complaint with the <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">CNIL</a> (France).`,
     ],
   },
   {
     h: "INTERNATIONAL TRANSFERS",
     p: [
-      `Cloudflare, Anthropic, and Cal.com may process data outside the European Economic Area, relying on their own transfer safeguards (such as the EU–US Data Privacy Framework or Standard Contractual Clauses).`,
+      `Cloudflare and Cal.com may process data outside the European Economic Area, relying on their own transfer safeguards (such as the EU–US Data Privacy Framework or Standard Contractual Clauses).`,
     ],
   },
   {
     h: "CHANGES",
     p: [
-      `Last updated: <strong>2026-11-20</strong>. This policy will be updated <strong>before</strong> any analytics, contact form, or new data collection goes live.`,
+      `Last updated: <strong>2026-12-25</strong> (the Agent Breaker demo and its data processing were retired). This policy will be updated <strong>before</strong> any analytics, contact form, or new data collection goes live.`,
     ],
   },
 ];

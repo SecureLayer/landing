@@ -840,7 +840,6 @@ try {
       "/security/",
       "/sustainability/",
       "/ai-security/",
-      "/ai-agent/",
     ]) {
       await page.goto(`http://localhost:${PORT}${route}`, {
         waitUntil: "networkidle",
@@ -858,20 +857,6 @@ try {
           .locator('a[href^="/sustainability"] img[src="/gwf-badge.png"]')
           .count()) === 1,
         `${route}: the green-hosting badge is there`,
-      );
-    }
-    {
-      // /ai-agent collects the ticket text, so the privacy notice is next to the input
-      await page.goto(`http://localhost:${PORT}/ai-agent/`, {
-        waitUntil: "networkidle",
-      });
-      const line = page.locator("#ab-form .ab-privacy");
-      assert(
-        (await line.isVisible()) &&
-          (await line.locator('a[href="/privacy"]').isVisible()) &&
-          /sent to an AI service/.test(await line.innerText()) &&
-          /personal data/.test(await line.innerText()),
-        "/ai-agent: a short privacy line with a link to /privacy sits under the ticket box",
       );
     }
     for (const route of ["/legal/", "/privacy/"]) {
@@ -909,13 +894,12 @@ try {
     await d.page.keyboard.press("Enter");
     await d.page.waitForTimeout(2200);
     assert(
-      (await d.page.locator("a.widget-file").count()) === 3,
-      "desktop: exactly three file shortcuts",
+      (await d.page.locator("a.widget-file").count()) === 2,
+      "desktop: exactly two file shortcuts",
     );
     for (const [href, label] of [
       ["/what-we-do/", "What do you need?"],
       ["/why-us/", "Why choose us?"],
-      ["/ai-agent/", "Can you break our AI agent?"],
     ]) {
       const icon = d.page.locator(`a.widget-file[href="${href}"]`);
       assert((await icon.count()) === 1, `desktop: one shortcut to ${href}`);
@@ -942,18 +926,6 @@ try {
       assert(
         b.x + b.width < a.x && a.y === b.y,
         "desktop: the two shortcuts sit side by side, Why choose us? on the left",
-      );
-      const c = await d.page
-        .locator('a.widget-file[href="/ai-agent/"]')
-        .boundingBox();
-      const note = await d.page.locator(".widget-note").boundingBox();
-      const cx = c.x + c.width / 2;
-      assert(
-        c.y >= note.y + note.height &&
-          cx > note.x &&
-          cx < note.x + note.width &&
-          c.x + c.width < a.x,
-        "desktop: the AI agent shortcut sits just under the yellow note, clear of the other two files",
       );
     }
     assert(
@@ -1031,7 +1003,7 @@ try {
       await phone.page.waitForTimeout(1800);
       assert(
         (await phone.page.locator(".m-row2").count()) === 3,
-        `${width}px: three rows of tiles (the last one holds the AI agent tile and the social box)`,
+        `${width}px: three rows of tiles (the last one holds the social box alone)`,
       );
       for (const r of [0, 1]) {
         const row = await phone.page.locator(".m-row2").nth(r).boundingBox();
@@ -1058,19 +1030,15 @@ try {
         );
       }
       {
-        // third row: the AI agent tile (left) and the social box (right), equal halves
+        // third row: the social box alone, filling the full row width
         const row3 = phone.page.locator(".m-row2").nth(2);
         const rowBox = await row3.boundingBox();
-        const ai = await row3.locator("> a.m-card-ai").boundingBox();
         const social = await row3.locator("> .m-card-social").boundingBox();
         assert(
-          Math.abs(ai.x - rowBox.x) <= 1 &&
-            Math.abs(ai.x + ai.width + 12 - social.x) <= 1 &&
-            Math.abs(ai.width - social.width) <= 1 &&
-            Math.abs(social.x + social.width - (rowBox.x + rowBox.width)) <=
-              1 &&
-            Math.abs(ai.height - social.height) <= 1,
-          `${width}px: the AI agent tile sits left of the social box, equal halves of the same height (${Math.round(ai.width)}x${Math.round(ai.height)} + ${Math.round(social.width)}x${Math.round(social.height)})`,
+          (await row3.locator("> *").count()) === 1 &&
+            Math.abs(social.x - rowBox.x) <= 1 &&
+            Math.abs(social.x + social.width - (rowBox.x + rowBox.width)) <= 1,
+          `${width}px: the social box is alone in its row and fills the full width (${Math.round(social.width)} in ${Math.round(rowBox.width)})`,
         );
         const icons = await row3
           .locator(".m-social-icon-row .m-icon-chip")
@@ -1089,69 +1057,11 @@ try {
         }
         assert(
           inside,
-          `${width}px: the three social icons fit inside the half-width social box`,
-        );
-        assert(
-          (await row3.locator("> a.m-card-ai h3").innerText()).trim() ===
-            "Can you break our AI agent?" &&
-            (await row3.locator("> a.m-card-ai").getAttribute("href")) ===
-              "/ai-agent/",
-          `${width}px: the AI agent tile is titled "Can you break our AI agent?" and links to /ai-agent/`,
-        );
-      }
-      if (width === 390) {
-        assert(
-          (await phone.page
-            .getByRole("link", {
-              name: "Can you break our AI agent?",
-              exact: true,
-            })
-            .count()) === 1,
-          "the animated AI agent tile keeps the title as its accessible name",
-        );
-        assert(
-          (await phone.page.evaluate(() => {
-            const p = document.querySelector(".m-ai-prompt");
-            const c = document.querySelector(".m-card-ai .m-emoji-chip");
-            return (
-              getComputedStyle(p).animationName.includes("m-ai-type") &&
-              getComputedStyle(c).animationName === "m-ai-nope"
-            );
-          })) === true,
-          "the AI agent tile animates (prompt typing and the robot shaking its head)",
+          `${width}px: the three social icons fit inside the social box`,
         );
       }
       await phone.context.close();
     }
-  }
-
-  // --- reduced motion: the AI agent tile does not move, the prompt stays typed --
-  {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      hasTouch: true,
-      isMobile: true,
-      reducedMotion: "reduce",
-    });
-    const page = await context.newPage();
-    page.on("pageerror", (e) => pageErrors.push(e.message));
-    await page.goto(`http://localhost:${PORT}/`, { waitUntil: "networkidle" });
-    await page.locator("#mStand").click();
-    await page.waitForTimeout(1800);
-    const state = await page.evaluate(() => {
-      const p = document.querySelector(".m-ai-prompt");
-      const c = document.querySelector(".m-card-ai .m-emoji-chip");
-      return {
-        promptAnim: getComputedStyle(p).animationName,
-        chipAnim: getComputedStyle(c).animationName,
-        typed: p.getBoundingClientRect().width > 60,
-      };
-    });
-    assert(
-      state.promptAnim === "none" && state.chipAnim === "none" && state.typed,
-      "reduced motion: the AI agent tile is still and the prompt line is fully shown",
-    );
-    await context.close();
   }
 
   // --- /why-us/: one path, four slides, opens straight on the first --------

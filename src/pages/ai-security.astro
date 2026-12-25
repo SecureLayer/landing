@@ -134,19 +134,6 @@
         background: #0d3535;
         text-decoration: none;
       }
-      .ai-card-split {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
-      .ai-card-split h2 {
-        margin: 0;
-        font-size: 1.2rem;
-        line-height: 1.35;
-        color: #fff;
-      }
       .browser-window {
         min-height: 100vh;
         display: flex;
@@ -439,8 +426,7 @@
           color: rgba(23, 20, 15, 0.55);
         }
         .as-question,
-        .ai-card-cta h2,
-        .ai-card-split h2 {
+        .ai-card-cta h2 {
           color: #17140f;
           font-size: 1.1rem;
         }
@@ -678,9 +664,7 @@
                 happens the moment yours actually fires. Your agent pauses. You
                 get told. It resets using authority you already have over your
                 own system — not a stranger's website reaching in, an operator's
-                own switch. You can see the exact failure mode this defends
-                against for yourself:{" "}
-                <a href="/ai-agent">try to break our demo agent</a>.
+                own switch.
               </p>
               <p class="as-highlight">
                 <strong>Recovery, not just alerting</strong> — a defined
@@ -723,13 +707,6 @@
                 rel="noopener"
               >
                 Book a call →
-              </a>
-            </section>
-
-            <section class="ai-card ai-card-split">
-              <h2>Can you break our AI agent?</h2>
-              <a class="contact-btn" href="/ai-agent">
-                Try Agent Breaker →
               </a>
             </section>
           </main>
