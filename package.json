@@ -10,21 +10,28 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node scripts/check-links.mjs && node scripts/check-a11y.mjs && node scripts/check-what-we-do.mjs",
+    "test": "node scripts/check-links.mjs && node scripts/check-a11y.mjs && node scripts/check-agent-breaker.mjs && node scripts/check-what-we-do.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.1"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "playwright": "^1.66.0",
-    "prettier": "^3.10.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sirv": "^3.0.2",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.0.0",
+    "domutils": "^4.1.2",
+    "domhandler": "^6.0.1",
+    "nth-check": "^3.0.1"
   }
 }
