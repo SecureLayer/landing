@@ -10,7 +10,6 @@ const PAGES = [
   "/security/",
   "/sustainability/",
   "/legal/",
-  "/ai-agent/",
   "/ai-security/",
   "/what-we-do/",
   "/why-us/",
