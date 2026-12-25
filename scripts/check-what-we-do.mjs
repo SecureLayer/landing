@@ -1037,8 +1037,7 @@ try {
         assert(
           (await row3.locator("> *").count()) === 1 &&
             Math.abs(social.x - rowBox.x) <= 1 &&
-            Math.abs(social.x + social.width - (rowBox.x + rowBox.width)) <=
-              1,
+            Math.abs(social.x + social.width - (rowBox.x + rowBox.width)) <= 1,
           `${width}px: the social box is alone in its row and fills the full width (${Math.round(social.width)} in ${Math.round(rowBox.width)})`,
         );
         const icons = await row3
