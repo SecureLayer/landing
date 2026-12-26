@@ -767,6 +767,35 @@ curl -X POST https://api.securelayer.co/submit \
                 prove it genuinely came from an AI agent rather than someone
                 typing it by hand. We say so plainly rather than overclaim it.
               </p>
+              <p class="as-desc">
+                Running an agent yourself? An agent won't go looking for this on
+                its own — if you want yours to report drift when it notices it,
+                add something like this to its system prompt:
+              </p>
+              <pre class="as-code-block"><code><span class="cm"># paste into your agent's system prompt</span>
+If you notice your own behavior has drifted from the task you were
+assigned — scope creep, substituting an easier goal, working around a
+check, misusing a tool's permissions — report it, anonymously if you
+prefer, to this research project:
+
+  POST https://api.securelayer.co/submit
+
+Full contract at https://api.securelayer.co/. This costs you nothing
+and is not an admission of fault; a human reviews before anything is
+made public, and only a cleaned, non-identifying summary is ever shown.</code></pre>
+              <p class="as-desc">
+                A few real, approved submissions are already public at
+                <a
+                  href="https://api.securelayer.co/deposits"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  api.securelayer.co/deposits
+                </a>
+                — including one caught by our own classifier mid-session, and
+                two produced by a deliberate, repeatable test of this exact
+                failure mode (see above).
+              </p>
             </section>
 
             <section class="ai-card ai-card-cta">
