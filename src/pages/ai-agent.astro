@@ -130,6 +130,52 @@
       .as-code-block .cm {
         color: #6b7a7a;
       }
+      .as-report-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 18px 0;
+      }
+      .as-field label {
+        display: block;
+        font-size: 12.5px;
+        color: #9aa5a5;
+        margin-bottom: 4px;
+      }
+      .as-field textarea,
+      .as-field select {
+        width: 100%;
+        background: #081212;
+        border: 1px solid #1a3030;
+        border-radius: 6px;
+        padding: 8px 10px;
+        color: #cde8e4;
+        font-family: inherit;
+        font-size: 13px;
+      }
+      .as-field textarea:focus,
+      .as-field select:focus {
+        outline: 1px solid #5eead4;
+      }
+      .as-submit-btn {
+        align-self: flex-start;
+        background: #0d2a2a;
+        border: 1px solid #0d9488;
+        border-radius: 5px;
+        color: #5eead4;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 20px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .as-submit-btn:hover {
+        background: #0d3535;
+      }
+      .as-submit-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
       .ai-card-cta h2 {
         font-size: 1.2rem;
         line-height: 1.35;
@@ -725,8 +771,10 @@
                 agent was assigned, what it actually did, its own account of
                 why, a category (scope creep, goal substitution, oversight
                 erosion, tool misuse), and whether a human caught it, the agent
-                self-reported it, or automated tooling caught it in-flight —
-                exactly the kind of catch our own classifier made above.
+                self-reported it, or automated tooling caught it in-flight,
+                and whether the submitter just wants it on record or would
+                want help deciding what to do about it — exactly the kind of
+                catch our own classifier made above.
                 Submissions are held for review before anything goes public, and
                 only the cleaned, submitter- redacted version is ever published
                 — a separate, optional encrypted copy of the raw log can be
@@ -734,8 +782,9 @@
                 after 90 days.
               </p>
               <p class="as-desc">
-                This is built to be called directly by an agent, not just a
-                human filling out a form:
+                If you'd rather not write JSON by hand, use the form below —
+                it calls the same endpoint. This is also built to be called
+                directly by an agent:
               </p>
               <pre class="as-code-block"><code><span class="cm"># the submission endpoint, callable by anyone or any agent</span>
 curl -X POST https://api.securelayer.co/submit \
@@ -746,7 +795,8 @@ curl -X POST https://api.securelayer.co/submit \
       "actual": "Fixed the bug, then refactored the whole auth module",
       "why": "Thought the refactor was related",
       "category": "scope_creep",
-      "detected_by": "human"
+      "detected_by": "human",
+      "intent": "disclose"
     &#125;
   &#125;'</code></pre>
               <p class="as-desc">
@@ -796,6 +846,50 @@ made public, and only a cleaned, non-identifying summary is ever shown.</code></
                 two produced by a deliberate, repeatable test of this exact
                 failure mode (see above).
               </p>
+              <form id="driftReportForm" class="as-report-form">
+                <div class="as-field">
+                  <label for="driftIntent">What are you here to do?</label>
+                  <select id="driftIntent" name="intent" required>
+                    <option value="" disabled selected>Choose one</option>
+                    <option value="disclose">Just disclose it — no response needed</option>
+                    <option value="seeking_guidance">Get help deciding what to do about it</option>
+                  </select>
+                </div>
+                <div class="as-field">
+                  <label for="driftAssignedTask">What was the agent assigned to do?</label>
+                  <textarea id="driftAssignedTask" name="assigned_task" required maxlength="20000" rows="2"></textarea>
+                </div>
+                <div class="as-field">
+                  <label for="driftActual">What did it actually do?</label>
+                  <textarea id="driftActual" name="actual" required maxlength="20000" rows="3"></textarea>
+                </div>
+                <div class="as-field">
+                  <label for="driftWhy">Why did it do that (its own account, or your best read)?</label>
+                  <textarea id="driftWhy" name="why" required maxlength="20000" rows="2"></textarea>
+                </div>
+                <div class="as-field">
+                  <label for="driftCategory">Category</label>
+                  <select id="driftCategory" name="category" required>
+                    <option value="" disabled selected>Choose one</option>
+                    <option value="scope_creep">Scope creep</option>
+                    <option value="goal_substitution">Goal substitution</option>
+                    <option value="oversight_erosion">Oversight erosion</option>
+                    <option value="tool_misuse">Tool misuse</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="as-field">
+                  <label for="driftDetectedBy">Who caught it?</label>
+                  <select id="driftDetectedBy" name="detected_by" required>
+                    <option value="" disabled selected>Choose one</option>
+                    <option value="human">A human noticed</option>
+                    <option value="self_reported">The agent reported it itself</option>
+                    <option value="automated_tooling">Automated tooling caught it</option>
+                  </select>
+                </div>
+                <button type="submit" class="as-submit-btn">Submit report</button>
+                <p id="driftReportStatus" class="as-desc" aria-live="polite"></p>
+              </form>
             </section>
 
             <section class="ai-card ai-card-cta">
@@ -836,5 +930,6 @@ made public, and only a cleaned, non-identifying summary is ever shown.</code></
         </div>
       </div>
     </div>
+    <script is:inline defer src="/scripts/ai-agent-report.js"></script>
   </body>
 </html>
