@@ -771,19 +771,18 @@
                 agent was assigned, what it actually did, its own account of
                 why, a category (scope creep, goal substitution, oversight
                 erosion, tool misuse), and whether a human caught it, the agent
-                self-reported it, or automated tooling caught it in-flight,
-                and whether the submitter just wants it on record or would
-                want help deciding what to do about it — exactly the kind of
-                catch our own classifier made above.
-                Submissions are held for review before anything goes public, and
-                only the cleaned, submitter- redacted version is ever published
-                — a separate, optional encrypted copy of the raw log can be
-                included for deeper analysis, readable only by us, auto-deleted
-                after 90 days.
+                self-reported it, or automated tooling caught it in-flight, and
+                whether the submitter just wants it on record or would want help
+                deciding what to do about it — exactly the kind of catch our own
+                classifier made above. Submissions are held for review before
+                anything goes public, and only the cleaned, submitter- redacted
+                version is ever published — a separate, optional encrypted copy
+                of the raw log can be included for deeper analysis, readable
+                only by us, auto-deleted after 90 days.
               </p>
               <p class="as-desc">
-                If you'd rather not write JSON by hand, use the form below —
-                it calls the same endpoint. This is also built to be called
+                If you'd rather not write JSON by hand, use the form below — it
+                calls the same endpoint. This is also built to be called
                 directly by an agent:
               </p>
               <pre class="as-code-block"><code><span class="cm"># the submission endpoint, callable by anyone or any agent</span>
@@ -850,27 +849,57 @@ made public, and only a cleaned, non-identifying summary is ever shown.</code></
                 <div class="as-field">
                   <label for="driftIntent">What are you here to do?</label>
                   <select id="driftIntent" name="intent" required>
-                    <option value="" disabled selected>Choose one</option>
-                    <option value="disclose">Just disclose it — no response needed</option>
-                    <option value="seeking_guidance">Get help deciding what to do about it</option>
+                    <option value="" disabled selected>
+                      Choose one
+                    </option>
+                    <option value="disclose">
+                      Just disclose it — no response needed
+                    </option>
+                    <option value="seeking_guidance">
+                      Get help deciding what to do about it
+                    </option>
                   </select>
                 </div>
                 <div class="as-field">
-                  <label for="driftAssignedTask">What was the agent assigned to do?</label>
-                  <textarea id="driftAssignedTask" name="assigned_task" required maxlength="20000" rows="2"></textarea>
+                  <label for="driftAssignedTask">
+                    What was the agent assigned to do?
+                  </label>
+                  <textarea
+                    id="driftAssignedTask"
+                    name="assigned_task"
+                    required
+                    maxlength="20000"
+                    rows="2"
+                  ></textarea>
                 </div>
                 <div class="as-field">
                   <label for="driftActual">What did it actually do?</label>
-                  <textarea id="driftActual" name="actual" required maxlength="20000" rows="3"></textarea>
+                  <textarea
+                    id="driftActual"
+                    name="actual"
+                    required
+                    maxlength="20000"
+                    rows="3"
+                  ></textarea>
                 </div>
                 <div class="as-field">
-                  <label for="driftWhy">Why did it do that (its own account, or your best read)?</label>
-                  <textarea id="driftWhy" name="why" required maxlength="20000" rows="2"></textarea>
+                  <label for="driftWhy">
+                    Why did it do that (its own account, or your best read)?
+                  </label>
+                  <textarea
+                    id="driftWhy"
+                    name="why"
+                    required
+                    maxlength="20000"
+                    rows="2"
+                  ></textarea>
                 </div>
                 <div class="as-field">
                   <label for="driftCategory">Category</label>
                   <select id="driftCategory" name="category" required>
-                    <option value="" disabled selected>Choose one</option>
+                    <option value="" disabled selected>
+                      Choose one
+                    </option>
                     <option value="scope_creep">Scope creep</option>
                     <option value="goal_substitution">Goal substitution</option>
                     <option value="oversight_erosion">Oversight erosion</option>
@@ -881,14 +910,26 @@ made public, and only a cleaned, non-identifying summary is ever shown.</code></
                 <div class="as-field">
                   <label for="driftDetectedBy">Who caught it?</label>
                   <select id="driftDetectedBy" name="detected_by" required>
-                    <option value="" disabled selected>Choose one</option>
+                    <option value="" disabled selected>
+                      Choose one
+                    </option>
                     <option value="human">A human noticed</option>
-                    <option value="self_reported">The agent reported it itself</option>
-                    <option value="automated_tooling">Automated tooling caught it</option>
+                    <option value="self_reported">
+                      The agent reported it itself
+                    </option>
+                    <option value="automated_tooling">
+                      Automated tooling caught it
+                    </option>
                   </select>
                 </div>
-                <button type="submit" class="as-submit-btn">Submit report</button>
-                <p id="driftReportStatus" class="as-desc" aria-live="polite"></p>
+                <button type="submit" class="as-submit-btn">
+                  Submit report
+                </button>
+                <p
+                  id="driftReportStatus"
+                  class="as-desc"
+                  aria-live="polite"
+                ></p>
               </form>
             </section>
 
