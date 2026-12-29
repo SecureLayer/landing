@@ -29,11 +29,9 @@ if (form && statusEl) {
       });
 
       if (res.ok) {
+        const body = await res.json();
         form.reset();
-        statusEl.textContent =
-          intent === "seeking_guidance"
-            ? "Logged. We don't yet have automated guidance to offer -- right now this just helps us measure how many people want it. The best immediate step is usually to pause and confirm the original task with whoever assigned it."
-            : "Logged. Thank you.";
+        statusEl.textContent = body.message;
       } else {
         const contentType = res.headers.get("content-type") ?? "";
         let message =
